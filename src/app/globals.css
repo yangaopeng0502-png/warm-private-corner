@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-bg: #f4efe7;
+  --text-main: #3d3732;
+  --text-muted: #766a60;
+  --panel: rgba(255, 252, 246, 0.68);
+  --panel-strong: rgba(255, 252, 246, 0.86);
+  --line: rgba(139, 119, 102, 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+  --page-bg: #292521;
+  --text-main: #f2e9de;
+  --text-muted: #c8baad;
+  --panel: rgba(54, 48, 43, 0.74);
+  --panel-strong: rgba(61, 54, 48, 0.9);
+  --line: rgba(232, 222, 209, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, Cambria, "Times New Roman", serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(191, 174, 158, 0.42);
+}
+
+@layer components {
+  .glass-panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 24px 70px rgba(80, 63, 49, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(22px);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--panel-strong);
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .field:focus {
+    border-color: rgba(139, 119, 102, 0.45);
+    box-shadow: 0 0 0 4px rgba(191, 174, 158, 0.16);
+  }
+
+  .soft-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel-strong);
+    color: var(--text-main);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .soft-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(80, 63, 49, 0.1);
+  }
+
+  .soft-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+    transform: none;
+  }
+}
